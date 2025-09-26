@@ -18,4 +18,43 @@ public class CreditCard {
         this.dueDate = dueDate;
         this.minimumPayment = minimumPayment;
     } 
+    // getters
+    public String getCreditCardName() {
+        return creditCardName;
+    }
+    public double getStatementBalance() {
+        return statementBalance;
+    }
+    public int closingDate() {
+       return closingDate;
+    }
+    public double cashBack(){
+        return cashBack;
+    }
+    public double creditLimit(){
+        return creditLimit;
+    }
+    public double interestRate() {
+        return interestRate;
+    }
+    public int dueDate() {
+        return dueDate;
+    }
+    public double minimumPayment(){
+        return minimumPayment;
+    }
+    // setters
+    public void setStatementBalance(double statementBalance) {
+        this.statementBalance = statementBalance;
+    }
+    public void setCashBack(double cashBack) {
+        this.cashBack = cashBack;
+    }
+    public void setMinimumPayment(double minimumPayment) {
+        this.minimumPayment = minimumPayment;
+    }
+     public static void main(String[] args) {
+       
+    }
 }
+
