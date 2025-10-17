@@ -25,7 +25,8 @@ public class BudgetPlanner {
         } else if (spending == budget) {
             System.out.println("You have reached your budget limit this month. You have $0 left over for yourself.");
         } else {
-            System.out.println("You are over your budget limit this month by $" + (spending - budget) + ".");
+            String msg = String.format("You are over your budget limit this month by $%.2f.", spending - budget);
+            System.out.println(msg);
         }
     }
 
