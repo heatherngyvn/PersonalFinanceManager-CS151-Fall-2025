@@ -9,6 +9,44 @@ public class Main {
         scanner.nextLine();
     }
 
+    private static boolean isValidDateFormat(String date) {
+        // Check basic format: must be exactly 10 characters with hyphens
+        if (date.length() != 10) {
+            return false;
+        }
+        if (date.charAt(4) != '-' || date.charAt(7) != '-') {
+            return false;
+        }
+        
+        try {
+            // Try to parse the parts as numbers
+            String yearStr = date.substring(0, 4);
+            String monthStr = date.substring(5, 7);
+            String dayStr = date.substring(8, 10);
+            
+            int year = Integer.parseInt(yearStr);
+            int month = Integer.parseInt(monthStr);
+            int day = Integer.parseInt(dayStr);
+            
+            // Check if the numbers are in valid ranges
+            // TODO: Change year range
+            if (year < 1900 || year > 2100) {
+                return false;
+            }
+            if (month < 1 || month > 12) {
+                return false;
+            }
+            if (day < 1 || day > 31) {
+                return false;
+            }
+            
+            return true;
+        } catch (NumberFormatException e) {
+            // If the parsing fails, then the format is wrong
+            return false;
+        }
+    }
+
     private static double askDouble(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -43,22 +81,65 @@ public class Main {
             }
             switch (choice) {
                 case "1" -> {
-                    System.out.print("Full Name: ");
-                    String name = scanner.nextLine();
-                    if (name.equalsIgnoreCase("exit"))
-                        System.exit(0);
-                    System.out.print("Username: ");
-                    String username = scanner.nextLine();
-                    if (username.equalsIgnoreCase("exit"))
-                        System.exit(0);
-                    System.out.print("Password: ");
-                    String password = scanner.nextLine();
-                    if (password.equalsIgnoreCase("exit"))
-                        System.exit(0);
-                    System.out.print("Date of Birth (YYYY-MM-DD): ");
-                    String dob = scanner.nextLine();
-                    if (dob.equalsIgnoreCase("exit"))
-                        System.exit(0);
+                    // Full Name validation
+                    String name;
+                    while (true) {
+                        System.out.print("Full Name: ");
+                        name = scanner.nextLine().trim();
+                        if (name.equalsIgnoreCase("exit"))
+                            System.exit(0);
+                        if (name.isEmpty()) {
+                            System.out.println("Full name cannot be empty. Please try again.");
+                            continue;
+                        }
+                        break;
+                    }
+
+                    // Username validation
+                    String username;
+                    while (true) {
+                        System.out.print("Username: ");
+                        username = scanner.nextLine().trim();
+                        if (username.equalsIgnoreCase("exit"))
+                            System.exit(0);
+                        if (username.isEmpty()) {
+                            System.out.println("Username cannot be empty. Please try again.");
+                            continue;
+                        }
+                        break;
+                    }
+
+                    // Password validation
+                    String password;
+                    while (true) {
+                        System.out.print("Password: ");
+                        password = scanner.nextLine().trim();
+                        if (password.equalsIgnoreCase("exit"))
+                            System.exit(0);
+                        if (password.isEmpty()) {
+                            System.out.println("Password cannot be empty. Please try again.");
+                            continue;
+                        }
+                        break;
+                    }
+
+                    // Date of Birth validation
+                    String dob;
+                    while (true) {
+                        System.out.print("Date of Birth (YYYY-MM-DD): ");
+                        dob = scanner.nextLine().trim();
+                        if (dob.equalsIgnoreCase("exit"))
+                            System.exit(0);
+                        if (dob.isEmpty()) {
+                            System.out.println("Date of birth cannot be empty. Please try again.");
+                            continue;
+                        }
+                        if (!isValidDateFormat(dob)) {
+                            System.out.println("Invalid date format. Please use YYYY-MM-DD format (e.g., 2000-01-15).");
+                            continue;
+                        }
+                        break;
+                    }
 
                     var res = AuthService.register(name, username, password, dob);
                     System.out.println(res.message);
