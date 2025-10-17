@@ -5,7 +5,7 @@ public class Main {
     private static final Scanner scanner = new Scanner(System.in);
 
     private static void pause() {
-        System.out.println("\nPress ENTER to continue...");
+        System.out.println("\nPress ENTERRRRRR to continue...");
         scanner.nextLine();
     }
 
