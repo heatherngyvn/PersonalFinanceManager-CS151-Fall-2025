@@ -105,8 +105,11 @@ public class FinanceManager {
         }
         spent.add(totalSpent);
 
+        Map<String, BankAccount> accountMap = dataStorage.getBankAccounts(user.getIdNumber());
+        String accountDisplay = accountMap.isEmpty() ? "N/A" : String.join(", ", accountMap.keySet());
+
         ReportGenerator rg = new ReportGenerator(
-                user.getFullName(), "N/A", 0, 0, "", 0, 0, 0, 0);
+                user.getFullName(), accountDisplay, 0, 0, "", 0, 0, 0, 0);
         rg.calculateTotalMonthSpent(spent);
         rg.calculateTotalMonthTransactions(txStrs);
 

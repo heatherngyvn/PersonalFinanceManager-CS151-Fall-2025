@@ -26,6 +26,17 @@ public class AuthService {
     }
 
     public static AuthResult register(String fullName, String username, String password, String dob) {
+        boolean register = false;
+        while (!register) {
+            if (fullName.isBlank() || username.isBlank() || password.isBlank() || dob.isBlank()) {
+                return new AuthResult(false, null, "All fields are required.");
+            }
+            if (username.length() < 5) {
+                return new AuthResult(false, null, "Username too short, at least 5 characters.");
+            }
+            register = true;
+        }
+
         try {
             ensureUsersFile();
             // reject if username exists
@@ -34,7 +45,7 @@ public class AuthService {
                 if (l.startsWith("#") || l.isBlank())
                     continue;
                 String[] p = l.split(",", -1);
-                if (p.length >= 3 && p[1].equals(username)) {
+                if (p[1].equals(username)) {
                     return new AuthResult(false, null, "Username already exists.");
                 }
             }

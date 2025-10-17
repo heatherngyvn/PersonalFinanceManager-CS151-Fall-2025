@@ -3,12 +3,14 @@ class LoanTracker {
     private double amount;
     private double payment;
     private double totalPayments;
+    private double interestRate;
 
-    public LoanTracker(String loan, double amount, double totalPayments) {
+    public LoanTracker(String loan, double amount, double totalPayments, double interestRate) {
         this.loan = loan;
         this.amount = amount;
         this.payment = payment;
         this.totalPayments = totalPayments;
+        this.interestRate = interestRate;
     }
 
     public String getLoan() {
@@ -43,9 +45,17 @@ class LoanTracker {
         this.totalPayments = totalPayments;
     }
 
-    public void projection(double amount, double payment, double totalPayments) {
-        totalPayments = amount / payment;
-        System.out.println("You have " + totalPayments + " payments remaining.");
+    public void projection(double amount, double payment, double totalPayments, double interestRate) {
+        double monthlyInterestRate = (interestRate / 12 / 100);
+        if (payment < amount * monthlyInterestRate) {
+            System.out.println("Your payment is less than the monthly interest. The loan will never be paid off.");
+            return;
+        }
+        else {
+            double n = -Math.log(1.0 - (monthlyInterestRate * amount / payment)) / Math.log(1.0 + monthlyInterestRate);
+            int months = (int) Math.ceil(n);
+            System.out.println("You have " + months + " monthly payments remaining.");
+            }
     }
 
     @Override

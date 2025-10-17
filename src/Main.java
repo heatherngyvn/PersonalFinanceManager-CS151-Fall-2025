@@ -1,11 +1,12 @@
 import java.io.IOException;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
 
     private static void pause() {
-        System.out.println("\nPress ENTERRRRRR to continue...");
+        System.out.println("\nPress ENTER to continue...");
         scanner.nextLine();
     }
 
@@ -105,7 +106,16 @@ public class Main {
 
         // 4) Ask budget
         double monthlyBudget = askDouble("\nEnter your monthly budget: $");
-        manager.setMonthlyBudget(monthlyBudget);
+        boolean validInput = false;
+        while (!validInput) {
+            if (monthlyBudget < 0.0) {
+                System.out.println("Budget cannot be negative.");
+                monthlyBudget = askDouble("Enter your monthly budget: $");
+            } else {
+                validInput = true;
+                manager.setMonthlyBudget(monthlyBudget);
+            }
+        }
 
         // 5) Main menu loop
         while (true) {
@@ -117,12 +127,13 @@ public class Main {
                     3. Budget Planner
                     4. Report Generator
                     5. Loan Tracker (stub)
-                    6. Exit
+                    6. Bank Accounts
+                    7. Exit
                     """);
             System.out.print("Select an option: ");
             String choice = scanner.nextLine().trim();
 
-            if (choice.equalsIgnoreCase("exit") || "6".equals(choice)) {
+            if (choice.equalsIgnoreCase("exit") || "7".equals(choice)) {
                 System.out.println("Thanks for using our Personal Finance Manager!");
                 break;
             }
@@ -149,13 +160,49 @@ public class Main {
                     String loanName = scanner.nextLine();
                     double amount = askDouble("Enter loan amount: $");
                     double payment = askDouble("Enter monthly payment: $");
+                    if (payment <= 0) {
+                        System.out.println("Payment must be greater than 0.");
+                        break;
+                    }
+                    double interestRate = askDouble("Enter interest rate (annual %): ");
                     double total = amount / payment;
 
-                    LoanTracker loan = new LoanTracker(loanName, amount, total);
-                    loan.projection(amount, payment, total);
+                    LoanTracker loan = new LoanTracker(loanName, amount, total, interestRate);
+                    loan.projection(amount, payment, total, interestRate);
                     pause();
                 }
-                default -> System.out.println("Invalid option.");
+                case "6" -> {
+                    System.out.println("\n Bank Accounts");
+                    Map<String, BankAccount> accounts = store.getBankAccounts(user.getIdNumber());
+                    for (BankAccount a : accounts.values()) {
+                        System.out.printf("Account %s | Balance: $%.2f%n", a.getIdNumber(), a.getMoneyValue());
+                    }
+                    System.out.print("Enter the account ID: ");
+                    String accountId = scanner.nextLine().trim();
+                    BankAccount selected = accounts.get(accountId);
+                    System.out.print("Would you like to Deposit or Withdraw? (D/W): ");
+                    String action = scanner.nextLine().trim().toUpperCase();
+                    double amount = 0.0;
+                    while (true) {
+                        System.out.print("Enter amount: $");
+                        String s = scanner.nextLine().trim();
+                        try {
+                            amount = Double.parseDouble(s);
+                            break;
+                        } catch (NumberFormatException e) {
+                            System.out.println("Please enter a valid number.");
+                        }
+                    }
+                    if ("D".equals(action)) {
+                        selected.deposit(amount);
+                    } else if ("W".equals(action)) {
+                        selected.withdraw(amount);
+                    } else {
+                        System.out.println("Unknown action.");
+                        break;
+                    }
+                    System.out.printf("Current balance: $%.2f%n", selected.getMoneyValue());
+                }
             }
         }
     }
